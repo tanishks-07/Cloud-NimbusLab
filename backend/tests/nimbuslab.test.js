@@ -557,4 +557,58 @@ describe('NimbusLab — Complete 18-Scenario Automated Verification', () => {
       }
     }
   });
+
+  it('19. CORS allows production and tanishk-singh Vercel preview origins, blocks others, sets CORP cross-origin', async () => {
+    const allowedOrigins = [
+      'https://cloud-nimbuslab.vercel.app',
+      'https://cloud-nimbuslab-tanishk-singh.vercel.app',
+      'https://cloud-nimbuslab-git-main-tanishk-singh.vercel.app',
+      'https://cloud-nimbuslab-pztxmdefu-tanishk-singh.vercel.app',
+    ];
+
+    for (const origin of allowedOrigins) {
+      const res = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': 'POST',
+          'Access-Control-Request-Headers': 'Content-Type, Authorization',
+        },
+      });
+      assert.equal(res.status, 204, `Expected 204 preflight for ${origin}`);
+      assert.equal(res.headers.get('access-control-allow-origin'), origin);
+      assert.equal(res.headers.get('cross-origin-resource-policy'), 'cross-origin');
+    }
+
+    const blockedOrigins = [
+      'https://cloud-nimbuslab-attacker.vercel.app',
+      'https://evil.example.com',
+    ];
+    for (const origin of blockedOrigins) {
+      const res = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': 'POST',
+        },
+      });
+      assert.equal(res.headers.get('access-control-allow-origin'), null, `Expected blocked origin ${origin}`);
+    }
+  });
+
+  it('20. Login JWT stores clean tenantId ObjectId string even when tenant is populated', async () => {
+    const jwt = require('jsonwebtoken');
+    const loginRes = await req('/api/auth/login', {
+      method: 'POST',
+      body: { email: 'alpha@abes.ac.in', password: 'Password123' },
+    });
+    assert.equal(loginRes.status, 200);
+    const decoded = jwt.verify(loginRes.data.token, process.env.JWT_SECRET);
+    assert.equal(decoded.tenantId, tenantA._id);
+    assert.match(decoded.tenantId, /^[0-9a-f]{24}$/);
+
+    const meRes = await req('/api/auth/me', { token: loginRes.data.token });
+    assert.equal(meRes.status, 200);
+    assert.equal(meRes.data.user.email, 'alpha@abes.ac.in');
+  });
 });

@@ -12,11 +12,15 @@ function getJwtSecret() {
 }
 
 function signToken(user) {
+  const tenantId = user.tenant
+    ? (user.tenant._id ? user.tenant._id.toString() : user.tenant.toString())
+    : null;
+
   return jwt.sign(
     {
       sub: user._id.toString(),
       role: user.role,
-      tenantId: user.tenant ? user.tenant.toString() : null,
+      tenantId,
       email: user.email,
     },
     getJwtSecret(),

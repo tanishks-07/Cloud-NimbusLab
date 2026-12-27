@@ -1,13 +1,13 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_URL || '';
+const baseURL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 const api = axios.create({
   baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 30000,
 });
 
 // Session-only auth token storage (no permanent application data in localStorage)
@@ -34,10 +34,16 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
-      error?.response?.data?.error ||
-      error?.message ||
-      'An unexpected network error occurred.';
+    let message;
+    if (error?.response?.data?.error) {
+      message = error.response.data.error;
+    } else if (error?.code === 'ECONNABORTED') {
+      message = 'Request timed out while contacting the server. Please try again.';
+    } else if (!error?.response) {
+      message = 'Unable to reach the API server (network or CORS error). Please check your URL and try again.';
+    } else {
+      message = error.message || 'An unexpected error occurred.';
+    }
     if (error?.response?.status === 401 && !window.location.pathname.includes('/login')) {
       setAuthToken(null);
     }
