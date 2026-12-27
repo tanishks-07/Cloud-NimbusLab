@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowSky" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0EA5E9"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bg)"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1200" height="86" fill="url(#header)"/>
+  <text x="48" y="40" fill="#FFFFFF" font-size="26" font-weight="800">NimbusLab — Mini IaaS Cloud Architecture</text>
+  <text x="48" y="65" fill="#DBEAFE" font-size="14" font-weight="500">ABES Engineering College  •  Cloud Hackathon 2026 (Problem 1)  •  100% Zero-Cost Free-Tier Stack</text>
+
+  <!-- Layer 1: Users -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="130" width="190" height="410" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="48" y="130" width="190" height="44" rx="16" fill="#EFF6FF"/>
+    <rect x="48" y="158" width="190" height="16" fill="#EFF6FF"/>
+    <text x="143" y="158" text-anchor="middle" fill="#172554" font-size="13" font-weight="700">CLIENTS &amp; ROLES</text>
+
+    <rect x="68" y="200" width="150" height="90" rx="12" fill="#F8FAFC" stroke="#DBEAFE" stroke-width="1.5"/>
+    <text x="143" y="232" text-anchor="middle" fill="#2563EB" font-size="14" font-weight="700">Admin User</text>
+    <text x="143" y="253" text-anchor="middle" fill="#64748B" font-size="11">All Hosts &amp; Tenants</text>
+    <text x="143" y="270" text-anchor="middle" fill="#64748B" font-size="11">Migrate • Consolidate</text>
+
+    <rect x="68" y="316" width="150" height="90" rx="12" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="1.5"/>
+    <text x="143" y="348" text-anchor="middle" fill="#0284C7" font-size="14" font-weight="700">Tenant User</text>
+    <text x="143" y="369" text-anchor="middle" fill="#64748B" font-size="11">Isolated Workspace</text>
+    <text x="143" y="386" text-anchor="middle" fill="#64748B" font-size="11">Own VMs &amp; Billing</text>
+
+    <rect x="68" y="432" width="150" height="74" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="143" y="463" text-anchor="middle" fill="#15803D" font-size="13" font-weight="700">Health Monitor</text>
+    <text x="143" y="483" text-anchor="middle" fill="#16A34A" font-size="11" font-family="monospace">GET /health</text>
+  </g>
+
+  <!-- Layer 2: Frontend (Vercel Hobby) -->
+  <g filter="url(#shadow)">
+    <rect x="288" y="130" width="220" height="410" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="288" y="130" width="220" height="44" rx="16" fill="#2563EB"/>
+    <rect x="288" y="158" width="220" height="16" fill="#2563EB"/>
+    <text x="398" y="158" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">FRONTEND (VERCEL HOBBY)</text>
+
+    <text x="398" y="204" text-anchor="middle" fill="#172554" font-size="15" font-weight="800">React + Vite + Tailwind</text>
+    <text x="398" y="224" text-anchor="middle" fill="#64748B" font-size="11">Arctic Cloud UI  •  ₹0 / month</text>
+
+    <rect x="308" y="246" width="180" height="40" rx="8" fill="#EFF6FF" stroke="#DBEAFE"/>
+    <text x="398" y="271" text-anchor="middle" fill="#1E40AF" font-size="12" font-weight="600">Dashboards &amp; Recharts</text>
+
+    <rect x="308" y="296" width="180" height="40" rx="8" fill="#EFF6FF" stroke="#DBEAFE"/>
+    <text x="398" y="321" text-anchor="middle" fill="#1E40AF" font-size="12" font-weight="600">Hosts &amp; Consolidation UI</text>
+
+    <rect x="308" y="346" width="180" height="40" rx="8" fill="#EFF6FF" stroke="#DBEAFE"/>
+    <text x="398" y="371" text-anchor="middle" fill="#1E40AF" font-size="12" font-weight="600">VM Provision &amp; Lifecycle</text>
+
+    <rect x="308" y="396" width="180" height="40" rx="8" fill="#EFF6FF" stroke="#DBEAFE"/>
+    <text x="398" y="421" text-anchor="middle" fill="#1E40AF" font-size="12" font-weight="600">Billing, Events &amp; CSV</text>
+
+    <rect x="308" y="446" width="180" height="40" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="398" y="471" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="600">Auto-Scaling &amp; Heatmap</text>
+
+    <text x="398" y="514" text-anchor="middle" fill="#64748B" font-size="11">Axios + JWT Interceptor</text>
+  </g>
+
+  <!-- Layer 3: Backend (Render Free) -->
+  <g filter="url(#shadow)">
+    <rect x="558" y="130" width="286" height="410" rx="16" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5"/>
+    <rect x="558" y="130" width="286" height="44" rx="16" fill="#0EA5E9"/>
+    <rect x="558" y="158" width="286" height="16" fill="#0EA5E9"/>
+    <text x="701" y="158" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">BACKEND API (RENDER FREE)</text>
+
+    <text x="701" y="204" text-anchor="middle" fill="#172554" font-size="15" font-weight="800">Node.js + Express REST API</text>
+    <text x="701" y="224" text-anchor="middle" fill="#64748B" font-size="11">JWT • bcrypt • Helmet • Rate Limit • ₹0/mo</text>
+
+    <rect x="578" y="244" width="246" height="42" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="701" y="263" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">SINGLE SOURCE OF TRUTH</text>
+    <text x="701" y="279" text-anchor="middle" fill="#B45309" font-size="10.5" font-family="monospace">config/systemConfig.js</text>
+
+    <rect x="578" y="298" width="118" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="637" y="322" text-anchor="middle" fill="#172554" font-size="11" font-weight="700">Placement</text>
+    <text x="637" y="340" text-anchor="middle" fill="#64748B" font-size="10">Best-Fit / First-Fit</text>
+
+    <rect x="706" y="298" width="118" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="765" y="322" text-anchor="middle" fill="#172554" font-size="11" font-weight="700">VM Lifecycle</text>
+    <text x="765" y="340" text-anchor="middle" fill="#64748B" font-size="10">Atomic Migrate</text>
+
+    <rect x="578" y="368" width="118" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="637" y="392" text-anchor="middle" fill="#172554" font-size="11" font-weight="700">Billing Engine</text>
+    <text x="637" y="410" text-anchor="middle" fill="#64748B" font-size="10">₹3/vCPU • ₹0.5/GB</text>
+
+    <rect x="706" y="368" width="118" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="765" y="392" text-anchor="middle" fill="#172554" font-size="11" font-weight="700">Host Manager</text>
+    <text x="765" y="410" text-anchor="middle" fill="#64748B" font-size="10">Cond. Atomic Ops</text>
+
+    <rect x="578" y="438" width="246" height="54" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="701" y="460" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Bonus Services</text>
+    <text x="701" y="478" text-anchor="middle" fill="#15803D" font-size="10.5">Consolidation  •  Auto-Scaling  •  Snapshots</text>
+
+    <text x="701" y="516" text-anchor="middle" fill="#64748B" font-size="11">Tenant Isolation Middleware (RBAC)</text>
+  </g>
+
+  <!-- Layer 4: Database (MongoDB Atlas M0) -->
+  <g filter="url(#shadow)">
+    <rect x="894" y="130" width="258" height="410" rx="16" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <rect x="894" y="130" width="258" height="44" rx="16" fill="#16A34A"/>
+    <rect x="894" y="158" width="258" height="16" fill="#16A34A"/>
+    <text x="1023" y="158" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">MONGODB ATLAS M0 (DBaaS)</text>
+
+    <text x="1023" y="204" text-anchor="middle" fill="#172554" font-size="15" font-weight="800">Persistent Collections</text>
+    <text x="1023" y="224" text-anchor="middle" fill="#64748B" font-size="11">512 MB Free Tier  •  ₹0 / month</text>
+
+    <g font-family="monospace" font-size="11.5" font-weight="600" fill="#166534">
+      <rect x="916" y="246" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="264" text-anchor="middle">hosts (HOST-01..04)</text>
+
+      <rect x="916" y="282" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="300" text-anchor="middle">virtualmachines</text>
+
+      <rect x="916" y="318" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="336" text-anchor="middle">tenants  &amp;  users</text>
+
+      <rect x="916" y="354" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="372" text-anchor="middle">vmevents (audit log)</text>
+
+      <rect x="916" y="390" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="408" text-anchor="middle">utilisationsnapshots</text>
+
+      <rect x="916" y="426" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="444" text-anchor="middle">autoscalinggroups</text>
+
+      <rect x="916" y="462" width="214" height="28" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="1023" y="480" text-anchor="middle">systemsettings</text>
+    </g>
+
+    <text x="1023" y="516" text-anchor="middle" fill="#64748B" font-size="11">TLS Encrypted  •  Indexed Queries</text>
+  </g>
+
+  <!-- Simulated Host Pool Strip -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="576" width="1104" height="108" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="72" y="604" fill="#172554" font-size="13" font-weight="800">SIMULATED PHYSICAL INFRASTRUCTURE POOL (4 SERVERS  •  64 Physical Cores  •  96 vCPU @ 1.5x  •  128 GB RAM, No Overcommit)</text>
+
+    <rect x="72" y="618" width="248" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="196" y="639" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700">HOST-01 (nimbus-node-01)</text>
+    <text x="196" y="656" text-anchor="middle" fill="#475569" font-size="10.5">16C → 24 vCPU  •  32 GB RAM  •  DC-A</text>
+
+    <rect x="340" y="618" width="248" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="464" y="639" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700">HOST-02 (nimbus-node-02)</text>
+    <text x="464" y="656" text-anchor="middle" fill="#475569" font-size="10.5">16C → 24 vCPU  •  32 GB RAM  •  DC-A</text>
+
+    <rect x="608" y="618" width="248" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="732" y="639" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700">HOST-03 (nimbus-node-03)</text>
+    <text x="732" y="656" text-anchor="middle" fill="#475569" font-size="10.5">16C → 24 vCPU  •  32 GB RAM  •  DC-B</text>
+
+    <rect x="876" y="618" width="248" height="48" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+    <text x="1000" y="639" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700">HOST-04 (nimbus-node-04)</text>
+    <text x="1000" y="656" text-anchor="middle" fill="#475569" font-size="10.5">16C → 24 vCPU  •  32 GB RAM  •  DC-B</text>
+  </g>
+
+  <!-- Connector Arrows -->
+  <line x1="238" y1="335" x2="282" y2="335" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="260" y="325" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="700">HTTPS</text>
+
+  <line x1="508" y1="335" x2="552" y2="335" stroke="#0EA5E9" stroke-width="2.5" marker-end="url(#arrowSky)"/>
+  <text x="530" y="325" text-anchor="middle" fill="#0284C7" font-size="10" font-weight="700">REST</text>
+
+  <line x1="844" y1="335" x2="888" y2="335" stroke="#16A34A" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="866" y="325" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700">TLS</text>
+
+  <line x1="701" y1="540" x2="701" y2="570" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+</svg>
