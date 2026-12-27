@@ -1,0 +1,96 @@
+%% NimbusLab — System Architecture Diagram (Editable Mermaid Source)
+%% NOTE: Cloud Infrastructure Simulation Only — No real VM provisioning or real payment processing.
+
+flowchart TB
+  %% Simulation Disclaimer Banner
+  BANNER["⚠️ CLOUD INFRASTRUCTURE SIMULATION ONLY — No Real VMs Provisioned • No Real Payments Charged"]
+
+  %% Clients Layer
+  subgraph CLIENTS["Clients & Access Roles"]
+    direction TB
+    ADMIN["Admin User\n(Full Cluster Access:\nHosts, Migrate, Consolidate, ASG)"]
+    TENANT["Tenant User\n(Isolated Workspace:\nOwn VMs, Usage & Bills)"]
+    MONITOR["Health Probe\n(GET /health)"]
+  end
+
+  %% Frontend Layer (Vercel)
+  subgraph FRONTEND["Frontend — React 18 + Vite + Tailwind CSS (Vercel Hobby • cloud-nimbuslab.vercel.app)"]
+    direction TB
+    PAGES["UI Pages (11)\nLogin · Register · Dashboard · Hosts · VMs\nProvisionVM · Tenants · Billing · Events · AutoScaling · Utilisation"]
+    CTX["State & Contexts\nAuthContext (sessionStorage JWT)\nThemeContext · ToastContext"]
+    AXIOS["API Client (frontend/src/api/client.js)\nAxios + Bearer JWT Interceptor\nVITE_API_URL → Render Backend"]
+    PAGES --> CTX --> AXIOS
+  end
+
+  %% Backend Layer (Render)
+  subgraph BACKEND["Backend REST API — Node.js + Express.js (Render Free • nimbuslab-api-7n58.onrender.com)"]
+    direction TB
+
+    subgraph SECURITY["Security, Auth & Middleware"]
+      direction LR
+      SEC_NET["helmet (CORP cross-origin)\ncors allowlist + OPTIONS\nexpress-rate-limit (500/15m)"]
+      AUTH_MW["auth.js\nJWT Verify · RBAC requireRole()\nensureTenantAccess() (Isolation)"]
+      BCRYPT["User.js + auth.js\nbcryptjs Password Hashing\n(salt 10, passwordHash hidden)"]
+      ERR_MW["validate.js\nerrorHandler.js"]
+    end
+
+    ROUTES["REST Route Modules (11)\n/health · /api/auth · /api/dashboard · /api/hosts · /api/settings\n/api/tenants · /api/vms · /api/events · /api/billing · /api/autoscaling · /api/utilisation"]
+
+    CONFIG["Central Config (backend/src/config/systemConfig.js)\n4 Hosts · 16 Cores → 24 vCPU (1.5×) · 32 GB RAM (No Overcommit)\nBest-Fit / First-Fit · ₹3/vCPU-hr · ₹0.50/GB-hr · 4 OS Images"]
+
+    subgraph ENGINE["Cloud Simulation Engine (backend/src/services/)"]
+      direction LR
+      PLACE["placementService.js\nBest-Fit & First-Fit\nRejection Diagnostics"]
+      HOST_SVC["hostService.js\nAtomic Capacity Reserve\n& Release (findOneAndUpdate)"]
+      VM_SVC["vmService.js\nVM Lifecycle (Run/Stop/Term)\n& Atomic Live Migration"]
+      CONSOL["consolidationService.js\nDrain Hosts via Migrations\nPower Off Empty + Est. Savings"]
+      ASG["autoScalingService.js\nCPU Threshold, Max VMs\n& Cooldown Enforcement"]
+      BILL["billingService.js\nInterval Metering (runningPeriods)\n₹3/vCPU-hr + ₹0.50/GB-hr"]
+      OBS["eventService.js (Audit Log)\nsnapshotService.js (Heatmap)\nseedService.js (Idempotent Seed)"]
+    end
+
+    SEC_NET --> ROUTES
+    AUTH_MW --> ROUTES
+    ROUTES --> BCRYPT
+    ROUTES --> ERR_MW
+    ROUTES --> ENGINE
+    CONFIG -.->|"Single Source of Truth"| ENGINE
+  end
+
+  %% Simulated Host Pool
+  subgraph HOSTS_POOL["Simulated Physical Infrastructure Pool (Logical State — 64 Cores / 96 vCPU / 128 GB RAM)"]
+    direction LR
+    H1["HOST-01 (nimbus-node-01)\n16C→24 vCPU · 32 GB · DC-A"]
+    H2["HOST-02 (nimbus-node-02)\n16C→24 vCPU · 32 GB · DC-A"]
+    H3["HOST-03 (nimbus-node-03)\n16C→24 vCPU · 32 GB · DC-B"]
+    H4["HOST-04 (nimbus-node-04)\n16C→24 vCPU · 32 GB · DC-B"]
+  end
+
+  %% Database Layer (MongoDB Atlas)
+  subgraph ATLAS["Database — MongoDB Atlas M0 Free (Cluster07 • AWS Mumbai ap-south-1 • DB: nimbuslab)"]
+    direction TB
+    MONGOOSE["Mongoose ODM (backend/src/config/db.js • TLS)"]
+    COLS["8 Persistent Collections\nusers · tenants · hosts · virtualmachines\nvmevents · utilisationsnapshots · autoscalinggroups · systemsettings"]
+    MONGOOSE --> COLS
+  end
+
+  %% Primary Data Flows
+  ADMIN -->|"HTTPS"| PAGES
+  TENANT -->|"HTTPS"| PAGES
+  MONITOR -->|"HTTPS GET /health"| ROUTES
+  AXIOS -->|"REST API (JSON + Bearer JWT)\nCORS Preflight OPTIONS"| SEC_NET
+  HOST_SVC -.->|"Simulates Allocation"| HOSTS_POOL
+  VM_SVC -.->|"Places / Migrates Multi-Tenant VMs"| HOSTS_POOL
+  ENGINE -->|"TLS / Atomic CRUD & Aggregations"| MONGOOSE
+  BCRYPT -->|"Hashed Credentials"| MONGOOSE
+  AUTH_MW -->|"User & Tenant Lookup"| MONGOOSE
+
+  style BANNER fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#92400E
+  style CLIENTS fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,color:#172554
+  style FRONTEND fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#172554
+  style BACKEND fill:#F0F9FF,stroke:#0EA5E9,stroke-width:2px,color:#172554
+  style SECURITY fill:#FFFFFF,stroke:#38BDF8,stroke-width:1.5px,color:#172554
+  style ENGINE fill:#FFFFFF,stroke:#93C5FD,stroke-width:1.5px,color:#172554
+  style HOSTS_POOL fill:#F8FAFC,stroke:#64748B,stroke-dasharray:5 4,stroke-width:1.5px,color:#172554
+  style ATLAS fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#14532D
+  style CONFIG fill:#FEF3C7,stroke:#F59E0B,stroke-width:1.5px,color:#78350F
