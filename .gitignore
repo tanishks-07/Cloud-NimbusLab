@@ -25,3 +25,8 @@ npm-debug.log*
 .idea/
 coverage/
 *.tmp
+
+# Vercel local link metadata
+.vercel/
+frontend/.vercel/
+
